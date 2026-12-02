@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>图书借阅小助手</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <div id="toast">操作成功</div>
+
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1>📚 图书借阅小助手</h1>
+                <p>HTML / CSS / JS 进阶练习：支持本地存储、分类筛选、夜间模式</p>
+            </div>
+            <button class="theme-btn" id="themeToggle">🌙 夜间模式</button>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card"><span>📊 图书总数</span><strong id="totalCount">0</strong></div>
+            <div class="stat-card"><span>✅ 可借阅</span><strong id="availableCount">0</strong></div>
+            <div class="stat-card"><span>📕 已借出</span><strong id="borrowedCount">0</strong></div>
+        </div>
+
+        <div class="control-panel">
+            <div class="toolbar">
+                <input id="searchInput" type="text" placeholder="🔍 搜索书名或作者..." />
+                <select id="categoryFilter">
+                    <option value="all">全部分类</option>
+                    <option value="tech">技术</option>
+                    <option value="literature">文学</option>
+                    <option value="history">历史</option>
+                    <option value="other">其他</option>
+                </select>
+                <select id="statusFilter">
+                    <option value="all">全部状态</option>
+                    <option value="available">可借阅</option>
+                    <option value="borrowed">已借出</option>
+                </select>
+            </div>
+
+            <div class="form-box">
+                <h3>➕ 新增图书</h3>
+                <div class="form-row">
+                    <input id="bookName" type="text" placeholder="书名，如：算法导论" />
+                    <input id="bookAuthor" type="text" placeholder="作者" />
+                    <select id="bookCategory">
+                        <option value="tech">技术</option>
+                        <option value="literature">文学</option>
+                        <option value="history">历史</option>
+                        <option value="other">其他</option>
+                    </select>
+                    <select id="bookStatus">
+                        <option value="available">可借阅</option>
+                        <option value="borrowed">已借出</option>
+                    </select>
+                    <button class="btn-primary" id="addBtn">添加</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="bookList" class="book-list"></div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
